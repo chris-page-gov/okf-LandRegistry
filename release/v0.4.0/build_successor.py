@@ -5,6 +5,7 @@ import argparse
 from collections.abc import Iterable
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path, PurePosixPath
 from shutil import copyfile
@@ -136,12 +137,17 @@ def add_endpoint_labels(predecessor: Path, output: Path, descriptor: dict) -> di
         "snapshot": snapshot,
         "generated_at": descriptor["generated_at"],
         "default_language": "en-GB",
-        "opaque_identifier_patterns": ["publisher-*", "source-*", "rights-*", "activity-*"],
+        # The Reader's intrinsic check rejects opaque identifiers. Broad
+        # prefixes would also reject readable evidence titles containing paths.
+        "opaque_identifier_patterns": [],
         "entries": entries,
         "counts": {"entries": len(entries)},
     }
-    write(output, "data/explorer/labels/index.json", serialise(label_index))
-    label_ref = ref(output, "data/explorer/labels/index.json")
+    compressed = io.BytesIO()
+    with gzip.GzipFile(filename="", fileobj=compressed, mode="wb", mtime=0) as stream:
+        stream.write(serialise(label_index))
+    write(output, "data/explorer/labels/index.json.gz", compressed.getvalue())
+    label_ref = ref(output, "data/explorer/labels/index.json.gz")
 
     manifest_path = output / "data/explorer/manifest.json"
     manifest = json.loads(manifest_path.read_bytes())
@@ -368,7 +374,7 @@ def build(predecessor: Path, proof: Path, output: Path) -> dict:
         "hmlr_core03_successor": {"specification": SPEC, "frozen_source_commit": PREDECESSOR_COMMIT,
                                   "predecessor_release_root_sha256": PREDECESSOR_RELEASE_ROOT,
                                   "predecessor_core": "0.2", "product_version": PRODUCT,
-                                  "reader_projection": "unchanged from Core 0.2 predecessor",
+                                  "reader_projection": "Frozen records and typed assertions with a complete governed display index",
                                   "retained_semantic_profile": old_descriptor["profile"]}})
     for name, value in descriptor["entrypoints"].items():
         path = value["path"] if isinstance(value, dict) else value

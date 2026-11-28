@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {gunzipSync} from 'node:zlib';
+import {resolve} from 'node:path';
+const [source, bundle]=process.argv.slice(2);
+const file=resolve(source,'apps/okf-explorer/src/lib/viewer/endpointLabels.ts');
+const sha=value=>createHash('sha256').update(value).digest('hex');
+const parser=sha(readFileSync(file));
+assert.equal(parser,'83c813060eadcb73812de471ea1db47e867a509ca4944f78a7c630183771adbb');
+const {normaliseEndpointLabelIndex,endpointLabelForRoute}=await import(pathToFileURL(file));
+const descriptor=JSON.parse(readFileSync(resolve(bundle,'okf-explorer.json')));
+const ref=descriptor.entrypoint_integrity.endpoint_labels;
+const transfer=readFileSync(resolve(bundle,ref.path));
+assert.equal(sha(transfer),ref.sha256);
+assert.equal(transfer.length,ref.bytes);
+const uncompressed=gunzipSync(transfer);
+const registry=normaliseEndpointLabelIndex(JSON.parse(uncompressed),descriptor.snapshot);
+assert.equal(registry.byRoute.size,10951);
+assert.equal(endpointLabelForRoute(registry,'rights/rights-76093b40870d2f36982d4ca5'),'GOV.UK and HM Land Registry page metadata');
+assert.equal(endpointLabelForRoute(registry,'dataset/record-d40ae47538ebfbf57eff5917'),'Exact line of boundary: registration (DB)');
+console.log(JSON.stringify({status:'passed',reader_source_sha256:parser,labels:registry.byRoute.size,
+  compressed_bytes:transfer.length,decoded_bytes:uncompressed.length,descriptor_sha256:sha(readFileSync(resolve(bundle,'okf-explorer.json')))},null,2));

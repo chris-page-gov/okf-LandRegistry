@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -47,9 +48,12 @@ def check(candidate: Path, predecessor: Path, proof: Path) -> dict:
     root_hash = hashlib.sha256((json.dumps(refs, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()).hexdigest()
     require(root_hash == manifest["integrity"]["manifest_root_sha256"], "Data-plane root does not cover label index")
 
-    labels = json.loads((candidate / label_ref["path"]).read_bytes())
+    require(label_ref["path"].endswith(".json.gz"), "Label transport must stay compressed for the Reader")
+    labels = json.loads(gzip.decompress((candidate / label_ref["path"]).read_bytes()))
     require(labels["schema"] == "okf-explorer-endpoint-label-index.v1", "Unexpected label schema")
     require(labels["snapshot"] == descriptor["snapshot"], "Label snapshot mismatch")
+    require(labels["opaque_identifier_patterns"] == [],
+            "Broad custom identifier patterns can hide readable evidence paths")
     authored_routes = json.loads((proof / "proof/record-routes.json").read_bytes())
     by_route = {row["route"]: row for row in labels["entries"]}
     require(len(by_route) == len(labels["entries"]) == labels["counts"]["entries"] == 10951,

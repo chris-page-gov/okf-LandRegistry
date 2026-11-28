@@ -5,9 +5,9 @@
     "sha256": "1c85f3829097e6fe1e4f06850321ed81169fa8d129c119f44ff1ce1024a5d6c9"
   },
   "reader_data_manifest": {
-    "bytes": 21745,
+    "bytes": 21747,
     "path": "data/explorer/manifest.json",
-    "sha256": "01ccf87958ad94f3fce0e22fbfc3ef3012ade7f3079ad7354c13a8a3ae0962c3"
+    "sha256": "c6ca0f182424e238db496a681da816d891966725b162e9186cae922868d4aec0"
   },
   "reader_primary_records": 2203,
   "reader_typed_relationship_runtime": {

@@ -565,9 +565,9 @@
   "indexes": {
     "analysis": "data/explorer/analysis-overview.json",
     "endpoint_labels": {
-      "bytes": 6056703,
-      "path": "data/explorer/labels/index.json",
-      "sha256": "9bed8437970c781e253b22209783c5d185a36d795e52c2b38e853b91160ac534"
+      "bytes": 488740,
+      "path": "data/explorer/labels/index.json.gz",
+      "sha256": "4034c303d9f34775a114939c98bf3a45c20a39d5828b1fa350c63f9f895aa9c7"
     },
     "entities": "data/explorer/search/entities.json",
     "facets": "data/explorer/facets.json",
@@ -591,7 +591,7 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "manifest_root_sha256": "b56b7d11d1ac50a09b43e03439ab5efcdc732fcebdf04c0974fbd5dd7346be70",
+    "manifest_root_sha256": "85d354f1a95d74ba4e43271f08f7ec72db68c5f10c14b92937eaa41553fee782",
     "scope": "canonical ordered references to Explorer projection files and the bounded rich relationship runtime"
   },
   "performance": {

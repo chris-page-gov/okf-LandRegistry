@@ -22,7 +22,7 @@
     "sources": 17,
     "topics": 314
   },
-  "data_plane_manifest_root_sha256": "b56b7d11d1ac50a09b43e03439ab5efcdc732fcebdf04c0974fbd5dd7346be70",
+  "data_plane_manifest_root_sha256": "85d354f1a95d74ba4e43271f08f7ec72db68c5f10c14b92937eaa41553fee782",
   "description": "Independent, metadata-only review candidate using a frozen snapshot. Use the source links to check current arrangements. This candidate does not establish ownership, priority or an exact legal boundary. This is not legal advice.",
   "entrypoint_integrity": {
     "ai_context": {
@@ -38,7 +38,7 @@
     "core03_graph_manifest": {
       "bytes": 5933,
       "path": "graph-manifest.json",
-      "sha256": "a9cfc1e8d42233728284b735a525407085b9fefcded9f9482afcd8ef18d6bea5"
+      "sha256": "792236697f1ec6517509c5d1899f04200587b17be78c9d80b268684810417c38"
     },
     "core_source_manifest": {
       "bytes": 2148829,
@@ -46,14 +46,14 @@
       "sha256": "1c85f3829097e6fe1e4f06850321ed81169fa8d129c119f44ff1ce1024a5d6c9"
     },
     "data_manifest": {
-      "bytes": 21745,
+      "bytes": 21747,
       "path": "data/explorer/manifest.json",
-      "sha256": "01ccf87958ad94f3fce0e22fbfc3ef3012ade7f3079ad7354c13a8a3ae0962c3"
+      "sha256": "c6ca0f182424e238db496a681da816d891966725b162e9186cae922868d4aec0"
     },
     "endpoint_labels": {
-      "bytes": 6056703,
-      "path": "data/explorer/labels/index.json",
-      "sha256": "9bed8437970c781e253b22209783c5d185a36d795e52c2b38e853b91160ac534"
+      "bytes": 488740,
+      "path": "data/explorer/labels/index.json.gz",
+      "sha256": "4034c303d9f34775a114939c98bf3a45c20a39d5828b1fa350c63f9f895aa9c7"
     },
     "entities": {
       "bytes": 8011,
@@ -102,14 +102,14 @@
     "core_source_manifest": "source/manifest.json",
     "coverage": "data/coverage.json",
     "data_manifest": {
-      "bytes": 21745,
+      "bytes": 21747,
       "path": "data/explorer/manifest.json",
-      "sha256": "01ccf87958ad94f3fce0e22fbfc3ef3012ade7f3079ad7354c13a8a3ae0962c3"
+      "sha256": "c6ca0f182424e238db496a681da816d891966725b162e9186cae922868d4aec0"
     },
     "endpoint_labels": {
-      "bytes": 6056703,
-      "path": "data/explorer/labels/index.json",
-      "sha256": "9bed8437970c781e253b22209783c5d185a36d795e52c2b38e853b91160ac534"
+      "bytes": 488740,
+      "path": "data/explorer/labels/index.json.gz",
+      "sha256": "4034c303d9f34775a114939c98bf3a45c20a39d5828b1fa350c63f9f895aa9c7"
     },
     "entities": "data/explorer/search/entities.json",
     "evaluation": "data/evaluation.json",
@@ -144,7 +144,7 @@
       "predecessor_core": "0.2",
       "predecessor_release_root_sha256": "6a29e38e7bb805aafb7f36ba8d1fa4ce976875f45997049cd4808d6ede7f75e1",
       "product_version": "0.4.0",
-      "reader_projection": "unchanged from Core 0.2 predecessor",
+      "reader_projection": "Frozen records and typed assertions with a complete governed display index",
       "retained_semantic_profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v1/",
       "specification": "https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md"
     },
