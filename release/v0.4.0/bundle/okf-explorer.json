@@ -22,7 +22,7 @@
     "sources": 17,
     "topics": 314
   },
-  "data_plane_manifest_root_sha256": "3c25492a9424d9e5deaa05bbbae332e24bc49c2b24d6b0906a52f9d6fb7bb956",
+  "data_plane_manifest_root_sha256": "b56b7d11d1ac50a09b43e03439ab5efcdc732fcebdf04c0974fbd5dd7346be70",
   "description": "Independent, metadata-only review candidate using a frozen snapshot. Use the source links to check current arrangements. This candidate does not establish ownership, priority or an exact legal boundary. This is not legal advice.",
   "entrypoint_integrity": {
     "ai_context": {
@@ -38,7 +38,7 @@
     "core03_graph_manifest": {
       "bytes": 5933,
       "path": "graph-manifest.json",
-      "sha256": "d13b22d761c546d9762c1ff4adfe5736f1e44884f880514f1a835c7667d6cd6c"
+      "sha256": "a9cfc1e8d42233728284b735a525407085b9fefcded9f9482afcd8ef18d6bea5"
     },
     "core_source_manifest": {
       "bytes": 2148829,
@@ -46,14 +46,14 @@
       "sha256": "1c85f3829097e6fe1e4f06850321ed81169fa8d129c119f44ff1ce1024a5d6c9"
     },
     "data_manifest": {
-      "bytes": 21741,
+      "bytes": 21745,
       "path": "data/explorer/manifest.json",
-      "sha256": "2476fc8e3a4e97726f8a0a6b06776cc30c5b5c1ac0d6e73fe65257e202854c83"
+      "sha256": "01ccf87958ad94f3fce0e22fbfc3ef3012ade7f3079ad7354c13a8a3ae0962c3"
     },
     "endpoint_labels": {
-      "bytes": 822,
+      "bytes": 6056703,
       "path": "data/explorer/labels/index.json",
-      "sha256": "59c8ad3a3c3e125028d844615f66a6424f45cbdb870b9369c717028e8b081885"
+      "sha256": "9bed8437970c781e253b22209783c5d185a36d795e52c2b38e853b91160ac534"
     },
     "entities": {
       "bytes": 8011,
@@ -102,14 +102,14 @@
     "core_source_manifest": "source/manifest.json",
     "coverage": "data/coverage.json",
     "data_manifest": {
-      "bytes": 21741,
+      "bytes": 21745,
       "path": "data/explorer/manifest.json",
-      "sha256": "2476fc8e3a4e97726f8a0a6b06776cc30c5b5c1ac0d6e73fe65257e202854c83"
+      "sha256": "01ccf87958ad94f3fce0e22fbfc3ef3012ade7f3079ad7354c13a8a3ae0962c3"
     },
     "endpoint_labels": {
-      "bytes": 822,
+      "bytes": 6056703,
       "path": "data/explorer/labels/index.json",
-      "sha256": "59c8ad3a3c3e125028d844615f66a6424f45cbdb870b9369c717028e8b081885"
+      "sha256": "9bed8437970c781e253b22209783c5d185a36d795e52c2b38e853b91160ac534"
     },
     "entities": "data/explorer/search/entities.json",
     "evaluation": "data/evaluation.json",

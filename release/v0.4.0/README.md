@@ -8,8 +8,9 @@ remain in their existing paths.
 Core source, canonical typed assertions and the Reader projection have
 separate digest bindings. The source preserves 10,951 identities and 22,267
 typed assertions from the frozen semantic graph. The versioned Reader adds
-one independently sourced display label for the GOV.UK and HM Land Registry
-rights endpoint. Its data manifest and descriptor both bind the label.
+complete display labels for all 10,951 governed routes, including the GOV.UK
+and HM Land Registry rights endpoint. Catalogue records use their linked
+primary topic’s frozen title. The data manifest and descriptor bind the index.
 The change leaves the assertion endpoints, evidence, rights and observation
 times unchanged. The retained semantic serialisations still use Core 0.2
 and Bundle Wiki v1.

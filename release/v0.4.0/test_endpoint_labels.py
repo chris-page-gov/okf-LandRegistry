@@ -50,6 +50,13 @@ def check(candidate: Path, predecessor: Path, proof: Path) -> dict:
     labels = json.loads((candidate / label_ref["path"]).read_bytes())
     require(labels["schema"] == "okf-explorer-endpoint-label-index.v1", "Unexpected label schema")
     require(labels["snapshot"] == descriptor["snapshot"], "Label snapshot mismatch")
+    authored_routes = json.loads((proof / "proof/record-routes.json").read_bytes())
+    by_route = {row["route"]: row for row in labels["entries"]}
+    require(len(by_route) == len(labels["entries"]) == labels["counts"]["entries"] == 10951,
+            "Endpoint label count or uniqueness differs from the source")
+    require(set(by_route) == set(authored_routes), "Display label index would hide a governed route")
+    require(all(row["iri"] == authored_routes[route]["semantic_iri"] for route, row in by_route.items()),
+            "Display label identity differs from the frozen source route")
     entries = [row for row in labels["entries"] if row["route"] == ROUTE]
     require(len(entries) == 1, "Known rights route must have exactly one label")
     entry = entries[0]
@@ -75,6 +82,7 @@ def check(candidate: Path, predecessor: Path, proof: Path) -> dict:
             "Frozen JSON-LD changed")
     require(descriptor["description"].find("not legal advice") >= 0, "Candidate journey disclaimer missing")
     return {"status": "passed", "route": ROUTE, "iri": IRI, "label": LABEL,
+            "all_governed_label_routes": len(by_route),
             "matching_frozen_assertions": assertion_count, "label_reference": label_ref,
             "data_manifest_reference": manifest_ref, "data_plane_root_sha256": root_hash}
 

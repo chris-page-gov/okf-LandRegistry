@@ -73,15 +73,62 @@ def ref(root: Path, path: str) -> dict[str, object]:
     return {"path": path, "bytes": file.stat().st_size, "sha256": sha256(file)}
 
 
-def add_rights_endpoint_label(predecessor: Path, output: Path, descriptor: dict) -> dict:
-    """Add the exact frozen GOV.UK/HMLR rights endpoint label to the Reader."""
+DISPLAY_TYPES = {
+    "LinguisticSystem": "Language",
+    "Activity": "Provenance activity",
+    "Agent": "Agent",
+    "Catalog": "Catalogue",
+    "CreativeWork": "Creative work",
+    "SoftwareSourceCode": "Software source code",
+    "Dataset": "Dataset",
+    "DataService": "Data service",
+    "Collection": "Collection",
+    "PublicService": "Public service",
+    "Service": "Service",
+    "Entity": "Evidence entity",
+    "Location": "Location",
+    "Plan": "Plan",
+    "CatalogRecord": "Catalogue record",
+    "RightsStatement": "Rights statement",
+    "PublicOrganisation": "Public organisation",
+}
+TOPIC = "http://xmlns.com/foaf/0.1/primaryTopic"
+
+
+def source_title(node: dict) -> str | None:
+    for field in ("schema:name", "dcterms:title", "skos:prefLabel"):
+        value = node.get(field)
+        if isinstance(value, str) and value.strip():
+            return value
+    return None
+
+
+def add_endpoint_labels(predecessor: Path, output: Path, descriptor: dict) -> dict:
+    """Advertise a label for every governed route, including non-primary nodes."""
     frozen = json.loads(safe_member(predecessor, "okf-bundle.jsonld").read_bytes())
-    nodes = [row for row in frozen["@graph"] if row.get("@id") == RIGHTS_IRI]
-    require(len(nodes) == 1 and nodes[0].get("route") == RIGHTS_ROUTE,
-            "Frozen rights endpoint identity or route changed")
-    label = nodes[0].get("schema:name")
-    require(label == "GOV.UK and HM Land Registry page metadata",
+    nodes = {row["@id"]: row for row in frozen["@graph"] if row.get("route")}
+    require(len(nodes) == 10951, "Frozen label route inventory changed")
+    require(nodes[RIGHTS_IRI]["route"] == RIGHTS_ROUTE, "Frozen rights endpoint route changed")
+    require(source_title(nodes[RIGHTS_IRI]) == "GOV.UK and HM Land Registry page metadata",
             "Frozen rights endpoint label changed")
+    entries = []
+    for iri, node in sorted(nodes.items(), key=lambda item: item[1]["route"]):
+        class_iri = node["@type"][0]
+        type_key = class_iri.rsplit("#", 1)[-1].rsplit("/", 1)[-1]
+        heading = source_title(node)
+        if heading is None and type_key == "CatalogRecord":
+            topic_heading = source_title(nodes[node[TOPIC]["@id"]])
+            require(topic_heading is not None, f"Catalogue-record topic has no title: {iri}")
+            heading = f"Catalogue record for {topic_heading}"
+        require(heading is not None and len(heading) <= 512, f"Missing or oversized label: {iri}")
+        entries.append({
+            "route": node["route"], "iri": iri, "label": heading, "language": "en-GB",
+            "type": DISPLAY_TYPES[type_key], "label_authority": {
+                "class": "domain-profile",
+                "source": ENDPOINT_LABEL_AUTHORITY if iri == RIGHTS_IRI else
+                          ENDPOINT_LABEL_AUTHORITY.replace("data/rights.json", "okf-bundle.jsonld"),
+            },
+        })
 
     snapshot = descriptor["snapshot"]
     label_index = {
@@ -90,15 +137,8 @@ def add_rights_endpoint_label(predecessor: Path, output: Path, descriptor: dict)
         "generated_at": descriptor["generated_at"],
         "default_language": "en-GB",
         "opaque_identifier_patterns": ["publisher-*", "source-*", "rights-*", "activity-*"],
-        "entries": [{
-            "route": RIGHTS_ROUTE,
-            "iri": RIGHTS_IRI,
-            "label": label,
-            "language": "en-GB",
-            "type": "Rights statement",
-            "label_authority": {"class": "domain-profile", "source": ENDPOINT_LABEL_AUTHORITY},
-        }],
-        "counts": {"entries": 1},
+        "entries": entries,
+        "counts": {"entries": len(entries)},
     }
     write(output, "data/explorer/labels/index.json", serialise(label_index))
     label_ref = ref(output, "data/explorer/labels/index.json")
@@ -318,7 +358,7 @@ def build(predecessor: Path, proof: Path, output: Path) -> dict:
     descriptor["entrypoint_integrity"] = {**old_descriptor["entrypoint_integrity"],
         **{name: ref(output, path) for name, path in descriptor["entrypoints"].items()
            if name in {"okf_index", "core_source_manifest", "core03_graph_manifest", "ai_context"}}}
-    label_bindings = add_rights_endpoint_label(predecessor, output, descriptor)
+    label_bindings = add_endpoint_labels(predecessor, output, descriptor)
     graph["reader_data_manifest"] = label_bindings["data_manifest"]
     (output / "graph-manifest.json").write_bytes(serialise(graph))
     descriptor["entrypoint_integrity"]["core03_graph_manifest"] = ref(output, "graph-manifest.json")
