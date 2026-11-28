@@ -1,0 +1,23 @@
+{
+  "schema": "okf-landregistry-successor-release-lane.v1",
+  "product_version": "0.4.0",
+  "core_version": "0.3",
+  "planned_delivery_url": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/",
+  "support": "Independent metadata-discovery proof of concept",
+  "predecessor_commit": "88343c37cdc437a73078bd179707d16cb5919baf",
+  "predecessor_release_root_sha256": "6a29e38e7bb805aafb7f36ba8d1fa4ce976875f45997049cd4808d6ede7f75e1",
+  "reader_commit": "9430b3931f96bd9e6e06165c15b522742611f3e9",
+  "release_at": null,
+  "owner_decision": null,
+  "gate_catalogue": "docs/release-assurance.md",
+  "approved_claims_for_owner_consideration": [
+    "Independent, metadata-only HM Land Registry discovery proof of concept using the frozen sources, source dates and stated coverage.",
+    "OKF Core 0.3 Markdown with 10,951 governed semantic identities and a digest-bound typed plane containing 22,267 preserved assertions.",
+    "Retained semantic serialisations use Core 0.2 and Bundle Wiki v1. Reader journey and source assertions are bounded by the attached exact evidence.",
+    "Published official links are finding aids. Rights, access and currency must be checked at the source."
+  ],
+  "human_audit": "not_completed",
+  "geographical_or_legal_inference": false,
+  "native_phone_ai_acceptance": false,
+  "source_acquisition": "none"
+}

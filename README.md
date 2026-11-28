@@ -1,5 +1,8 @@
 # HM Land Registry public-estate OKF
 
+The [0.4.0 candidate lane](release/v0.4.0/README.md) records the Core 0.3
+successor and its separate release evidence requirements.
+
 An independent, metadata-only [OKF 0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/3fcbb9f828c2f23d109c855ee403c3a4c81f3a96/okf/SPEC.md)
 bundle for discovering HM Land Registry publications, services, datasets,
 developer resources and public repositories.

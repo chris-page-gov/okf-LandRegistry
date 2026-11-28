@@ -1,0 +1,176 @@
+{
+  "core_source": {
+    "bytes": 2148829,
+    "path": "source/manifest.json",
+    "sha256": "1c85f3829097e6fe1e4f06850321ed81169fa8d129c119f44ff1ce1024a5d6c9"
+  },
+  "reader_data_manifest": {
+    "bytes": 21741,
+    "path": "data/explorer/manifest.json",
+    "sha256": "2476fc8e3a4e97726f8a0a6b06776cc30c5b5c1ac0d6e73fe65257e202854c83"
+  },
+  "reader_primary_records": 2203,
+  "reader_typed_relationship_runtime": {
+    "bytes": 42801,
+    "path": "data/semantic/runtime-manifest.json",
+    "sha256": "50f687e7d5fb5bda21bb538103ba24530d99d66bdeccb57d268e035ce8d3f99b"
+  },
+  "record_route_index": {
+    "bytes": 2735495,
+    "path": "proof/record-routes.json",
+    "sha256": "0b7e3622d45c1e33df786217a3dc7f359e39e415ecee13066654bfec54263b91"
+  },
+  "retained_full_semantic_serialisations": {
+    "frozen_graph_header": {
+      "bytes": 1173,
+      "path": "proof/frozen-graph-header.json",
+      "sha256": "21d31ebd63c6a32c7df2f1a1b53148fb3e7e88b32ab9e5702bab9da8f9d97baa"
+    },
+    "jsonld": {
+      "bytes": 94076057,
+      "path": "okf-bundle.jsonld",
+      "sha256": "68ad7d1ce1b919cbb11f90d79205a14853c1db4b7d9776faebbaac3e64e8489b"
+    },
+    "semantic_profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v1/",
+    "source_core": "0.2",
+    "yamlld": {
+      "bytes": 104711329,
+      "path": "okf-bundle.yamlld",
+      "sha256": "c7e31331f235430cfa80d9928fab71a398bc7d629bb06b42b5b589c3cf7783be"
+    }
+  },
+  "schema": "hmlr-governed-graph-manifest.v1",
+  "semantic_route_identities": 10951,
+  "typed_relationships": {
+    "assertion_count": 22267,
+    "chunks": [
+      {
+        "assertions": 1099,
+        "bytes": 4192236,
+        "path": "proof/assertions-000.json",
+        "sha256": "04d2f02d0401ed28dea017de4ee26f63b5a48f649b48ab90e70b4cb956489d17"
+      },
+      {
+        "assertions": 1103,
+        "bytes": 4193994,
+        "path": "proof/assertions-001.json",
+        "sha256": "785e31d92397fb73ba516f1a6fb78769c3fe5557455dffbee3027de6c1730f06"
+      },
+      {
+        "assertions": 1087,
+        "bytes": 4192768,
+        "path": "proof/assertions-002.json",
+        "sha256": "024a8e6a5caeb743776378539b8c8e2d12b9704541806f887bd0cbfe68b7c25d"
+      },
+      {
+        "assertions": 1106,
+        "bytes": 4192201,
+        "path": "proof/assertions-003.json",
+        "sha256": "12cb9c8196ffa03fa2e947c42bf37bda2103d089c7d2ed1fb3bdf29d8f73dc4b"
+      },
+      {
+        "assertions": 1088,
+        "bytes": 4192137,
+        "path": "proof/assertions-004.json",
+        "sha256": "c3eed43c6c46e476159e4ff7ec3d07fe428bc454286584d2973a4542d1148044"
+      },
+      {
+        "assertions": 1094,
+        "bytes": 4192149,
+        "path": "proof/assertions-005.json",
+        "sha256": "d2050c1c8891b4f1844acc80ecf258e1a2a78ad0c915b91ff233dd796c2c7d97"
+      },
+      {
+        "assertions": 1089,
+        "bytes": 4192748,
+        "path": "proof/assertions-006.json",
+        "sha256": "74d596222db86c51b988372222aa890cfa88f63517934d73becc25a2ceb881bc"
+      },
+      {
+        "assertions": 1089,
+        "bytes": 4193468,
+        "path": "proof/assertions-007.json",
+        "sha256": "278427d1eda9ede93256ce5d9f56b3b35adc34240950d946168b598e81397fb7"
+      },
+      {
+        "assertions": 1091,
+        "bytes": 4191683,
+        "path": "proof/assertions-008.json",
+        "sha256": "8fe888285d095d69e690e607f6dce02e82b22966f40a63e1ac22bf210c8108de"
+      },
+      {
+        "assertions": 1102,
+        "bytes": 4193781,
+        "path": "proof/assertions-009.json",
+        "sha256": "0dc4e2dedf5f03e0b71fb766260e59e1b8ce337814d1bfa529cf64a03076ac48"
+      },
+      {
+        "assertions": 1103,
+        "bytes": 4193804,
+        "path": "proof/assertions-010.json",
+        "sha256": "76d3a764be3afbd3f31495471aa97324e7571ad56de8b0e8e6a602ae0bcc8655"
+      },
+      {
+        "assertions": 1103,
+        "bytes": 4194074,
+        "path": "proof/assertions-011.json",
+        "sha256": "1d08bcd77abc80b24843538842c0465a7f29eed3579988c8d48045877ba80512"
+      },
+      {
+        "assertions": 1113,
+        "bytes": 4194251,
+        "path": "proof/assertions-012.json",
+        "sha256": "797e9a6c99e7037907fcde0df7c757913c1914c867cd650095f5c047ebf3ed66"
+      },
+      {
+        "assertions": 1097,
+        "bytes": 4192315,
+        "path": "proof/assertions-013.json",
+        "sha256": "ba1f26dabe10779a9b5eedec5c1dac020cbc2d98c06e721fa3eb7ba0cd61e97d"
+      },
+      {
+        "assertions": 1095,
+        "bytes": 4191687,
+        "path": "proof/assertions-014.json",
+        "sha256": "183f5d8faa31bf9d18a8fe6f3c74fab536ef5088162436e2df0dace1f5b017a8"
+      },
+      {
+        "assertions": 1101,
+        "bytes": 4192887,
+        "path": "proof/assertions-015.json",
+        "sha256": "50fb25af12394801f11ccf399a5a57c11c9b32f863d5e40e41df274c2e7934a5"
+      },
+      {
+        "assertions": 1111,
+        "bytes": 4191709,
+        "path": "proof/assertions-016.json",
+        "sha256": "c56508492c102b21c3bcb5caee351b4c2a7b9d8e8743dec9fb1788b94f4a1789"
+      },
+      {
+        "assertions": 1104,
+        "bytes": 4193699,
+        "path": "proof/assertions-017.json",
+        "sha256": "c2e240299c6de9c95c86393eb5db47c21af6394a1fb7152df11cfa82229022a3"
+      },
+      {
+        "assertions": 1111,
+        "bytes": 4193126,
+        "path": "proof/assertions-018.json",
+        "sha256": "605c24244aa0332a9e1747994df184bb2cc35bfe322ba25a7bea7b179a3a15e9"
+      },
+      {
+        "assertions": 1099,
+        "bytes": 4193260,
+        "path": "proof/assertions-019.json",
+        "sha256": "f41a460eed19ccf76a46d9b2997d58fd17040f717e6bb954cd53469287d0a2bd"
+      },
+      {
+        "assertions": 282,
+        "bytes": 1072532,
+        "path": "proof/assertions-020.json",
+        "sha256": "c78ac33b0a6f7eccbd91231a6ebe1aeee12b20d96888257d52777f0b74cb66ce"
+      }
+    ],
+    "sorted_assertion_ids_sha256": "cdcbb1ffad14e003dd7837255c3c9ceb5b269b52df97275421c34a0e20c4e6cb"
+  }
+}

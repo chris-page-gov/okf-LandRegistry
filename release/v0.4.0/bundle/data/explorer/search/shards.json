@@ -1,0 +1,598 @@
+{
+  "schema": "okf-search-shard-metadata.v1",
+  "shards": {
+    "filters": [
+      {
+        "bytes": 11486,
+        "path": "data/explorer/search/filters/access.json",
+        "sha256": "04cf86bdb1e30d54a2446bcd5b9bdb9594ccd43817440145bf8c012144c4dc55",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10095,
+        "path": "data/explorer/search/filters/access_state.json",
+        "sha256": "8cab8890bcd8c72c7bd9728aae1d9716e186f9b46d6498c3a5ca1cb66dbab23f",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 3077,
+        "path": "data/explorer/search/filters/audience.json",
+        "sha256": "358857eefc540496ab86cb993b08daf8cbf0ced2d42f30b6d685a197184ed006",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10103,
+        "path": "data/explorer/search/filters/content_type.json",
+        "sha256": "88edd39dd66428183ec2efe9586ff47b55f65078f703ed77915552efd5e189e0",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10685,
+        "path": "data/explorer/search/filters/format.json",
+        "sha256": "fcfb4cb9876c22ecc0f63436c0f03d96fd544e41dd14b9f62b90c922ba55258f",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10737,
+        "path": "data/explorer/search/filters/geography.json",
+        "sha256": "3aa2d679dbebf1144feaa3cfd7d469249b194a45b7b5543ecdd345b7bee465b3",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10028,
+        "path": "data/explorer/search/filters/language.json",
+        "sha256": "7110d7232ffa3451c1e2b410b339894661be5025b20929e35f08066a971b0bf7",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 4294,
+        "path": "data/explorer/search/filters/licence.json",
+        "sha256": "3f30f8655f35b34f1d8ae55fb402bd0518519091f3797c9f1ed3139b46e4575e",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10019,
+        "path": "data/explorer/search/filters/lifecycle_state.json",
+        "sha256": "148a31b42a09ad3f2e70d2ec27d175b50c080e5a6fac46b4fcad62c8b00d194d",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 11225,
+        "path": "data/explorer/search/filters/publisher.json",
+        "sha256": "53fa7166e3542826ee62432c223fb42e2d454cabe8cb78c187fe2fc1482cf2a6",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10095,
+        "path": "data/explorer/search/filters/kind.json",
+        "sha256": "12460179f98aea1cbd0fc373307aaa610f49a74b7bce3e839cafb6e50a0f9028",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10102,
+        "path": "data/explorer/search/filters/record_type.json",
+        "sha256": "1d9f41d9e5533c47911310294e099f89a97541d36fab04c5338dc295ab62ce39",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10124,
+        "path": "data/explorer/search/filters/rights_state.json",
+        "sha256": "f848fd9d207e8f5e60614d9b4d424c9e0b0a893e9b9c9ed5b1f4cbb25d2e8905",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10281,
+        "path": "data/explorer/search/filters/service.json",
+        "sha256": "57617901312f661091b6a34150ad066ce91eeb95fc1fe1ba96884bb72f5d6af9",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10287,
+        "path": "data/explorer/search/filters/source_family.json",
+        "sha256": "dcf21b386adbee2ef561d6d3b1e7c7475e483fab8b093ed3ee3d96ef9e810a34",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 17573,
+        "path": "data/explorer/search/filters/topic.json",
+        "sha256": "f4a5c99d48796c47da9bf18ee4afc3146eeb0deddc630654c9126a3243522010",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 12087,
+        "path": "data/explorer/search/filters/update_frequency.json",
+        "sha256": "194165b95028854ed5ea29edfe3052f805a85fe72dfb8e88e4c573fe2ed289b1",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      }
+    ],
+    "lexicon": [
+      {
+        "bytes": 448,
+        "path": "data/explorer/search/lexicon-0.json",
+        "sha256": "2c1e14d49bb7918a58feb1235222eae7d41ecf6dc6c58a0598806969b3ebaf65",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1543,
+        "path": "data/explorer/search/lexicon-1.json",
+        "sha256": "ccffbad7e7d031e15e228b6f85659031ab24197f3fe57a7e1e73049832a2d226",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 2820,
+        "path": "data/explorer/search/lexicon-2.json",
+        "sha256": "9a3b7ab19840c3871f76a5d09062b37c1cd9b2acaab9cd74840a10fda8bfc54b",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 870,
+        "path": "data/explorer/search/lexicon-3.json",
+        "sha256": "a1006b6d4f192b3da3d5f6e02568facfd19eab8bd6afc734ccd8b68de756264e",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 579,
+        "path": "data/explorer/search/lexicon-4.json",
+        "sha256": "059af0f5cc2bdf79fa8f225391439360c2e7cb4fb5f711f4ef5b99e35c720244",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 729,
+        "path": "data/explorer/search/lexicon-5.json",
+        "sha256": "b35339e2e6fcacfcf65422ff7743554f43166bc7453aa2f1a74f19b6ad280af2",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 869,
+        "path": "data/explorer/search/lexicon-6.json",
+        "sha256": "8f90a955d77f0258fe51dd450511502a1bd88d164409a7eb32b973d0bddec846",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 738,
+        "path": "data/explorer/search/lexicon-7.json",
+        "sha256": "beeabb7a7ee15d241c7ec16a791f44393ba58f6ddd30c3b725a96f57334d9f86",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 218,
+        "path": "data/explorer/search/lexicon-8.json",
+        "sha256": "401d90f3b6d5f799c4a4531fb5e1f808d45927437f98cafab89d2ea591f1e1e7",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 20212,
+        "path": "data/explorer/search/lexicon-a.json",
+        "sha256": "98165d714a97bd1aa8e0af9f3d703d22de19fe4b7409c0cb4c9b55e3eb50afae",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 6899,
+        "path": "data/explorer/search/lexicon-b.json",
+        "sha256": "c4bcfd8b58a443aa90cf15cd0b5ba921b66a81c724d92d04e87237b5c23382aa",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 25462,
+        "path": "data/explorer/search/lexicon-c.json",
+        "sha256": "8877c5326b3e5c0d53b2402935798de83210d75e61f0d3dfcc40e1b952bcad16",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 13379,
+        "path": "data/explorer/search/lexicon-d.json",
+        "sha256": "1c70e7163b9b69085997d5bfb00b3deddb95c0310f8f443caaa285b06c89cfe2",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 13488,
+        "path": "data/explorer/search/lexicon-e.json",
+        "sha256": "e83f6cabe8c8ce1fbeae345777cd6cd94ae43851d76f7fded562bf064bc44a1f",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 8087,
+        "path": "data/explorer/search/lexicon-f.json",
+        "sha256": "599d9879f771b0c774141f5f5b116db85b102a7c9ae715b950627180a40152d0",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 5523,
+        "path": "data/explorer/search/lexicon-g.json",
+        "sha256": "cd84b43a02eaff416a07aada20b969330dd41243e4ff9f1dee0ba29e180edbde",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 4808,
+        "path": "data/explorer/search/lexicon-h.json",
+        "sha256": "4fe167d6a8b2a4888fdbe6954ca59d6fa401cbf581397a9df6b3a2f634434a32",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10188,
+        "path": "data/explorer/search/lexicon-i.json",
+        "sha256": "5a2d99831358bd73ce833628cf9b2ee021b50b230d8d967817901bef380f9e22",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1662,
+        "path": "data/explorer/search/lexicon-j.json",
+        "sha256": "18d2da42a9b22f8df17cb09ae5fa81712cc633908d977ce9da002258384c557d",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 2291,
+        "path": "data/explorer/search/lexicon-k.json",
+        "sha256": "9a1877cc9ed3179124cbef107bb814168f8bb36abad1ff6a782a03fe0fbda7e9",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 7781,
+        "path": "data/explorer/search/lexicon-l.json",
+        "sha256": "601cd46395e6735291b185500bdc4f097460f8d9c067af2bb6ebe21805ae1af6",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 9778,
+        "path": "data/explorer/search/lexicon-m.json",
+        "sha256": "12d28d4a430d75b310e23915a6070880fdb46d32cff5729e5e8f29db6b7be418",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 4116,
+        "path": "data/explorer/search/lexicon-n.json",
+        "sha256": "8fb594c7045d7258c5b51286a28aa6ce99bea8f04664c03913acb357e64ae76e",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 7307,
+        "path": "data/explorer/search/lexicon-o.json",
+        "sha256": "075feeba4778d88900b223f099ac7e9193be4b4e0f9d5c3c64339878d09a6c9b",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 23713,
+        "path": "data/explorer/search/lexicon-p.json",
+        "sha256": "b902d1ba21a56765e1dcd6d3a8ba29f8a4d80d6e8d0f86c9b0cca3af1f8900c6",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1219,
+        "path": "data/explorer/search/lexicon-q.json",
+        "sha256": "dce63a01e8973a9f22882223a4d136ec1cc39e9105642b90307f434e53139a4c",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 16198,
+        "path": "data/explorer/search/lexicon-r.json",
+        "sha256": "9175cbd542d8b952591b8a017b6a9453e5e44da12281aaa36ab7e0c883cc60cb",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 21138,
+        "path": "data/explorer/search/lexicon-s.json",
+        "sha256": "725888a01973a781b541d5c5141bbf25ea4f889de7fcbba2d4b9e24ae28e0392",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 10212,
+        "path": "data/explorer/search/lexicon-t.json",
+        "sha256": "d2b220715dc5f56ec3d476a83801267da886c4336418de4f2dbffde5563e01e6",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 4500,
+        "path": "data/explorer/search/lexicon-u.json",
+        "sha256": "7e24de1460ab5f04eab5d46767e93a4d9a9a43a5ddac2986862f44f2c6fde32f",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 3465,
+        "path": "data/explorer/search/lexicon-v.json",
+        "sha256": "c938c659f11ab2d859e78e46584cf84e52c7a8c3228072f76536882160aeea31",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 5636,
+        "path": "data/explorer/search/lexicon-w.json",
+        "sha256": "471ecf6b35d42da2a6cd6d77be93d4d5b339218f90ad293a80530f3b46d07838",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 753,
+        "path": "data/explorer/search/lexicon-y.json",
+        "sha256": "04f357d04660d1f1ce4e42e017de18cfb8dbbab444e25ede103a6f9b3a61955c",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 77,
+        "path": "data/explorer/search/lexicon-z.json",
+        "sha256": "d106c6a0367c84bbea0e01b52860eb535698879dc0f3174f0e2f215c3558a259",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      }
+    ],
+    "postings": [
+      {
+        "bytes": 1099,
+        "path": "data/explorer/search/postings-0.json",
+        "sha256": "6e932a0b56b3662104c884a020f48b58f436c1685ef74de0bc1fab9db775dff3",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1010,
+        "path": "data/explorer/search/postings-1.json",
+        "sha256": "ca0fbdf878ad34dd64b4cbd3fe4f2d05078ecfc64da4db5754b868359d2bf606",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 19254,
+        "path": "data/explorer/search/postings-2.json",
+        "sha256": "3b753a822bf5f3ff7a6011202bda8878d2e5ffb42ee17e749ced93eb1700c42f",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 463,
+        "path": "data/explorer/search/postings-3.json",
+        "sha256": "34dbc2bac2e2c56b92f35ccdd7e0a394e2aa36a43dad855e30b868fa3daf67ca",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 287,
+        "path": "data/explorer/search/postings-4.json",
+        "sha256": "7a4a5bcfbc27d316cee041580bcd94b0eb903c17d8337761698e1ce217cc8ba6",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 968,
+        "path": "data/explorer/search/postings-5.json",
+        "sha256": "1e2adedb0392101d6238fc92cd9327688e97aa34930cde7bd6a35a8887d65770",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 234,
+        "path": "data/explorer/search/postings-6.json",
+        "sha256": "a3c79daed7c07798f029943f67c256b18ea058480286114d1dc45569f8a3e6fb",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 251,
+        "path": "data/explorer/search/postings-7.json",
+        "sha256": "32a362067f70724b36f22ac367678ad9deee6d6f36bb775fa22a5ddbda903ca6",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 63,
+        "path": "data/explorer/search/postings-8.json",
+        "sha256": "cfb23728d386ca33e23bbe6dc3bd230e0635d58ea2597506f0233c38ab514333",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 77852,
+        "path": "data/explorer/search/postings-a.json",
+        "sha256": "8fd3b10612ba1827e4ca9a5d49a7e9c94045a4e68338546b31f2a2ae42ce150b",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 8308,
+        "path": "data/explorer/search/postings-b.json",
+        "sha256": "68cbfd144cfff3ac953b27abb4a50d4b1c6578dc80f5a274a77d6a7c86b8c958",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 55830,
+        "path": "data/explorer/search/postings-c.json",
+        "sha256": "fd8b7aca37c8647b6cbc5fc4df2a235bf711a306ef1b99ec6c0ac37ad04fe53b",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 85091,
+        "path": "data/explorer/search/postings-d.json",
+        "sha256": "ecf9b4721c8f1ff8be592dbe97046ccb749e795eeac7edee949f432d273a7d15",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 21368,
+        "path": "data/explorer/search/postings-e.json",
+        "sha256": "e4c2cf09ee8a5fed5de24bc2566bb65ee7054d38c00073cf4d5a21a1ac9a7352",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 32688,
+        "path": "data/explorer/search/postings-f.json",
+        "sha256": "143d35978bfa1b043e1b77ea093e0bb66b7e1c4b0e625f5a1b4ae704508b1473",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 82418,
+        "path": "data/explorer/search/postings-g.json",
+        "sha256": "a7e8c4f9c44866d93d88440f9bccde1bb65a0cc5b85f156d7db10b7eacfc3e5c",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 71026,
+        "path": "data/explorer/search/postings-h.json",
+        "sha256": "950ecfbec62ef39ed2bbcf3a4080e16395b23ac8520b631c417f5f1193857705",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 24459,
+        "path": "data/explorer/search/postings-i.json",
+        "sha256": "3b5b3dc0adb2d2dd5c5010a648d995579f3018e1dd2673533d2eb0f0c03d08cd",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 5333,
+        "path": "data/explorer/search/postings-j.json",
+        "sha256": "d01ef441a960c62cb8abb5e1ee7feac82c10aa50a3e3b527dacfc82e41b5ce97",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1003,
+        "path": "data/explorer/search/postings-k.json",
+        "sha256": "da17d28c42424882df7e6e842af46aa96309bea02890aefc9a2a5e3cf95cdc6d",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 58650,
+        "path": "data/explorer/search/postings-l.json",
+        "sha256": "f5eea2f36208bfeef6c76e0d4fbe866cd35eb28b2556750056719a15830e7003",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 60632,
+        "path": "data/explorer/search/postings-m.json",
+        "sha256": "07d450940fc909bd0836444057e8a6b098f86852d59237da086d29fad443b18a",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 43496,
+        "path": "data/explorer/search/postings-n.json",
+        "sha256": "c489c0365a6d73d0fd269e132c6a6d1772c3486a16f10d6ebbaae93ca5e56bdd",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 23031,
+        "path": "data/explorer/search/postings-o.json",
+        "sha256": "5944edc7283317483e8c309fe9ecfb822d955825eb4b572f01c12d1a492b1343",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 74141,
+        "path": "data/explorer/search/postings-p.json",
+        "sha256": "a2f021ffe1e8a401851b02985661d1c927e94ad72d42b4c39e1e2b8d4d4a6c20",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 649,
+        "path": "data/explorer/search/postings-q.json",
+        "sha256": "6c0ca740a3cdcf74bf1e4688f0549448fa215a7577d7121bf8d445ed921e08a7",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 109091,
+        "path": "data/explorer/search/postings-r.json",
+        "sha256": "053a03ad755a79825e1af1d220ee14e421d957a0816dac675249ae76f992dbdb",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 93282,
+        "path": "data/explorer/search/postings-s.json",
+        "sha256": "26d77fe93ee8c5a365495f107ea2e23bf8c6c631aea42e684a560c94850fa9ad",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 34601,
+        "path": "data/explorer/search/postings-t.json",
+        "sha256": "0d8887b5949dbbe632722b9874636e83cd0be7656f40f1adcc60f8a2c109cb1d",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 31124,
+        "path": "data/explorer/search/postings-u.json",
+        "sha256": "9df3f3ccad540080bbbbaf8902fcf95618bfcfb9de5711c3f861bdcbd161f028",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 2366,
+        "path": "data/explorer/search/postings-v.json",
+        "sha256": "42fc047c15c4b95f8bb497416200770343fe6a2b25ec909f99d79e6a6ca5ba3e",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 33886,
+        "path": "data/explorer/search/postings-w.json",
+        "sha256": "5fcfd56f2f6613a4e2f3ee852a770f4c75eed4e6705f5588188ddc76c524e0a3",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1273,
+        "path": "data/explorer/search/postings-y.json",
+        "sha256": "d6c6b683acb91b8e8984fdca113be9069efead2a4dd40011dc135dca01d3f3af",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 180,
+        "path": "data/explorer/search/postings-z.json",
+        "sha256": "e5d380b504c1a1212af6ef4beda2d0e089ec6333e1fcc21f8c3018a9aea6a631",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      }
+    ],
+    "result_docs": [
+      {
+        "bytes": 1055473,
+        "path": "data/explorer/datasets-000.json",
+        "sha256": "ad35f3e1d2e94604d62bdfad11d85986df6a4e7be71fcde9232696aa7353845d",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1041801,
+        "path": "data/explorer/datasets-001.json",
+        "sha256": "b591dbd4ecfbf551934592c74e3839ee0452c3a4323176b05c07e09fda997f78",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1106300,
+        "path": "data/explorer/datasets-002.json",
+        "sha256": "5f0e0eef97ccd876dfe66a139ef1d643f756e62a024aedb61248d9195b8f1a99",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1074799,
+        "path": "data/explorer/datasets-003.json",
+        "sha256": "b40c8821e916344451a6f22d7e7d08b1b5a5d15958ca1161da25681f6ea39501",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1052812,
+        "path": "data/explorer/datasets-004.json",
+        "sha256": "3a561154f772ff37677c6a1b11e2a9eafceeb34833b34348141de5a94c7c1b4a",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1075605,
+        "path": "data/explorer/datasets-005.json",
+        "sha256": "06f2000bdc88872bd7568adcc1e8cf400b38dcda2d9afbe64ec1c2a2197468fe",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1066723,
+        "path": "data/explorer/datasets-006.json",
+        "sha256": "31f2af91e4ad35c70bc5346f9e79595e12c7e46cea50540f257238e3d5a1000e",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 1083939,
+        "path": "data/explorer/datasets-007.json",
+        "sha256": "c45000a0c0a66f6c7a398b922b2e8f7f54d25d6825a62bcc6c0a73f5b02fb760",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 896854,
+        "path": "data/explorer/datasets-008.json",
+        "sha256": "54d749a6aa4b4d01a41521381dfc2ac8ab847d4415837aff99fc129f81548f4d",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      }
+    ],
+    "support": [
+      {
+        "bytes": 8011,
+        "path": "data/explorer/search/entities.json",
+        "sha256": "67823b619e79208be83c4291ebe20d581bd46c37eaa06e5a76a74b9fd068a732",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 106839,
+        "path": "data/explorer/search/doc-map.json",
+        "sha256": "32d3d01b0bee1ce38f9c31804968010c4856653d059e4533070448117acb1eda",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      },
+      {
+        "bytes": 161250,
+        "path": "data/explorer/search/sort-values.json",
+        "sha256": "114b6869c44b56a9a2dad1527c14b1bc5c0a3fee11016b3148e624a9590a3b8f",
+        "snapshot": "hmlr-public-metadata-v0.2.0"
+      }
+    ]
+  },
+  "snapshot": "hmlr-public-metadata-v0.2.0"
+}

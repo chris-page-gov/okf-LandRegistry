@@ -1,0 +1,8 @@
+body{font:1.1rem/1.6 system-ui,sans-serif;color:#161a1d;background:#fff;margin:0}
+header,main,footer{max-width:46rem;margin:auto;padding:1rem;overflow-wrap:anywhere}
+header,footer{background:#f4f6f8}nav ul{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;list-style:none;padding:0}
+a{color:#12487a;text-underline-offset:.16em}a:visited{color:#54216c}
+:focus-visible{outline:3px solid #171a1b;outline-offset:3px;background:#ffef99;color:#171a1b}
+.skip-link{position:absolute;left:.75rem;top:.75rem;transform:translateY(-200%)}
+.skip-link:focus{transform:none;padding:.75rem;background:#ffef99;z-index:1}
+li{margin-block:.45rem}h1,h2{line-height:1.24}

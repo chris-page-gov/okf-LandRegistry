@@ -1,0 +1,44 @@
+name: Verify Land Registry 0.4.0 candidate
+
+on:
+  push:
+    branches:
+      - codex/land-registry-v0.4.0
+      - candidate/v0.4.0
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate-closure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.11"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v6
+        with:
+          node-version: "26.13.1"
+      - name: Recover the immutable predecessor
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "${RUNNER_TEMP}/hmlr-frozen" 88343c37cdc437a73078bd179707d16cb5919baf
+      - name: Verify candidate closure and reproduce it
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv --without-pip "${RUNNER_TEMP}/hmlr-check"
+          python -m pip --python "${RUNNER_TEMP}/hmlr-check" install --require-hashes --no-compile -r requirements-lock.txt
+          runtime="${RUNNER_TEMP}/hmlr-check/bin/python"
+          bash release/v0.4.0/build_lane.sh "${RUNNER_TEMP}/hmlr-frozen" "${RUNNER_TEMP}/hmlr-candidate" "$runtime"
+          "$runtime" -B scripts/check_release_transition.py bundle-inventory --bundle release/v0.4.0/bundle > "${RUNNER_TEMP}/tracked-root.txt"
+          "$runtime" -B scripts/check_release_transition.py bundle-inventory --bundle "${RUNNER_TEMP}/hmlr-candidate/bundle" > "${RUNNER_TEMP}/built-root.txt"
+          cmp "${RUNNER_TEMP}/tracked-root.txt" "${RUNNER_TEMP}/built-root.txt"
+          "$runtime" -B release/v0.4.0/test_endpoint_labels.py "${RUNNER_TEMP}/hmlr-candidate/bundle" "${RUNNER_TEMP}/hmlr-frozen/bundle" "${RUNNER_TEMP}/hmlr-candidate/source-proof"

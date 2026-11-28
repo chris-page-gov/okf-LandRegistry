@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "entries": 1
+  },
+  "default_language": "en-GB",
+  "entries": [
+    {
+      "iri": "https://chris-page-gov.github.io/okf-LandRegistry/rights/RIGHT-GOVUK",
+      "label": "GOV.UK and HM Land Registry page metadata",
+      "label_authority": {
+        "class": "domain-profile",
+        "source": "https://github.com/chris-page-gov/okf-LandRegistry/blob/88343c37cdc437a73078bd179707d16cb5919baf/bundle/data/rights.json"
+      },
+      "language": "en-GB",
+      "route": "rights/rights-76093b40870d2f36982d4ca5",
+      "type": "Rights statement"
+    }
+  ],
+  "generated_at": "2026-08-11T12:41:04Z",
+  "opaque_identifier_patterns": [
+    "publisher-*",
+    "source-*",
+    "rights-*",
+    "activity-*"
+  ],
+  "schema": "okf-explorer-endpoint-label-index.v1",
+  "snapshot": "hmlr-public-metadata-v0.2.0"
+}

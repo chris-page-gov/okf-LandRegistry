@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 candidate
+
+Add a separate Core 0.3 source, rights endpoint label and exact-candidate release lane.
+The governed 0.3.0 release remains available under its existing contract.
+
 ## Unreleased — release evidence preflight
 
 - Check the exact immutable v0.3.0 G1–G9 evidence before the frozen-snapshot
