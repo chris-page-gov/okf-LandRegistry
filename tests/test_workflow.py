@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -382,6 +383,51 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("scripts/check_okf.py", routine)
         self.assertNotIn("scripts/build.py", routine)
         self.assertNotIn("unittest discover", routine)
+
+    @unittest.skipUnless(shutil.which("jq"), "jq is required to check Actions routing")
+    def test_cutover_test_only_changes_use_historical_evidence(self) -> None:
+        workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text()
+        step = workflow_steps(workflow)["Classify the change and select the validation closure"]
+        predicates = re.findall(r"if jq -e '(.*?)' \"\$\{report\}\"", step, re.DOTALL)
+        self.assertEqual(len(predicates), 2)
+        maintenance = predicates[1]
+        report = {
+            "manual_review_required": False,
+            "stage1_review_required": True,
+            "unmatched_paths": [],
+            "changed_paths": [
+                ".github/workflows/land-registry-v040-pages.yml",
+                "CHANGELOG.md",
+                "README.md",
+                "tests/test_build_semantics.py",
+            ],
+            "explained_generated_paths": [],
+            "unexplained_generated_paths": [],
+            "matched_stages": [{"causal_build_input_matches": []}],
+        }
+        blocked_changes = {
+            "unrecognised path": {
+                "manual_review_required": True,
+                "unmatched_paths": ["unknown.md"],
+                "changed_paths": [*report["changed_paths"], "unknown.md"],
+            },
+            "causal input": {
+                "matched_stages": [{"causal_build_input_matches": ["source"]}],
+            },
+            "generated path": {"explained_generated_paths": ["bundle/index.html"]},
+        }
+        cases = [("cutover", report, 0)]
+        cases.extend(
+            (label, {**report, **changes}, 1)
+            for label, changes in blocked_changes.items()
+        )
+        for label, observed, expected_exit in cases:
+            with self.subTest(case=label):
+                result = subprocess.run(
+                    ["jq", "-e", maintenance],
+                    input=json.dumps(observed), text=True, capture_output=True, timeout=5,
+                )
+                self.assertEqual(result.returncode, expected_exit, result.stderr)
 
     def test_post_release_maintenance_uses_the_immutable_evidence_anchor(
         self,

@@ -8,6 +8,13 @@ The `impact`, `verify` and `full-tests` GitHub Actions jobs use Ubuntu 24.04 so
 on `ubuntu-latest`; it does not provision the governed Python runtime. This
 runner choice does not change candidate or frozen release bytes.
 
+The separate 0.4.0 Pages workflow and its enumerated assurance tests can trigger
+the full post-release maintenance lane. That lane validates Stage 1, rechecks
+the frozen 0.3.0 evidence at its release tag and compares the frozen build to
+the committed bundle. A causal input or generated artefact change still follows
+the candidate validation path.
+
+
 ## Two-stage lifecycle
 
 ### Stage 1 — discovery and contract
