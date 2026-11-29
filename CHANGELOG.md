@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 Pages cutover
+
+- Stage the exact G9-approved 0.4.0 bundle at its versioned route. Verify the
+  release root, complete file inventory and combined Pages size before upload.
+- Replace the 0.3.0 Pages site with a transition notice linking to the archived
+  0.3.0 release and to the 0.4.0 bundle.
+
 ## Unreleased — release evidence preflight
 
 - Check the exact immutable v0.3.0 G1–G9 evidence before the frozen-snapshot
