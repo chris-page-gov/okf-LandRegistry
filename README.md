@@ -13,33 +13,20 @@ accessibility audit. It is not produced or endorsed by HM Land Registry.
 It does not provide legal advice, prove ownership, establish a boundary or
 replace an official copy or live service.
 
-## Open in OKF Explorer
+## Open the published bundle
 
-[**Launch the HM Land Registry bundle in OKF Explorer**](https://chris-page-gov.github.io/okf-explorer/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-LandRegistry%2Fokf-explorer.json&view=reader#overview)
+Start at the [Land Registry Pages landing page](https://chris-page-gov.github.io/okf-LandRegistry/).
+The 0.4.0 Pages cutover places the OKF Core 0.3 Markdown bundle and Reader
+descriptor under `releases/v0.4.0/`. The predecessor Pages site is replaced
+with a transition notice. The [0.3.0 release archive](https://github.com/chris-page-gov/okf-LandRegistry/releases/tag/v0.3.0)
+and its [exact G9 record](validation/candidate-v0.3.0/final-g9/release-record.json)
+remain the historical evidence for that version.
 
-The v0.2.0 bytes were checked in a real browser for bundle identity, overview
-loading, static search and selected-record hydration. The mutable routes below
-may serve a later version; their current identity and release authority must
-be checked against version-scoped, digest-bound evidence. Every version
-remains an independent metadata-discovery PoC, not an HM Land Registry service
-or a source of legal, ownership, priority or exact-boundary conclusions.
-
-Version 0.3.0 is the current approved **AI-generated proof-of-concept
-release**. The owner approval applies only to candidate commit
-`751b6c1e80fbbad3c07f19798c74aebd603eb62c` and bundle release root
-`6a29e38e7bb805aafb7f36ba8d1fa4ce976875f45997049cd4808d6ede7f75e1`.
-The candidate bytes deliberately retain approval-neutral `not_run` baselines;
-the subsequent [exact G9 release
-record](validation/candidate-v0.3.0/final-g9/release-record.json) is the
-authority for their approved state. Read [Semantic contract impact and release
-state](docs/architecture.md#semantic-contract-impact-and-release-state) before
-interpreting those two layers or changing semantic/build files.
-
-Direct publication routes:
-
-- [GitHub Pages site](https://chris-page-gov.github.io/okf-LandRegistry/)
-- [OKF Explorer descriptor](https://chris-page-gov.github.io/okf-LandRegistry/okf-explorer.json)
-- [Historical v0.2.0 exact-digest release record](validation/release-record.json)
+Version 0.4.0 preserves the approved candidate bytes, including their
+approval-neutral metadata. It is an independent metadata-discovery proof of
+concept. Its archived semantic serialisations retain Core 0.2 and Bundle Wiki
+v1. See [semantic contract impact and release state](docs/architecture.md#semantic-contract-impact-and-release-state)
+for the predecessor's exact semantic and release scope.
 
 ## v0.3.0 semantic candidate and release evidence
 

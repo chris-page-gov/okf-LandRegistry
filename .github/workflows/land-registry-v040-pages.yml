@@ -1,0 +1,115 @@
+name: Deploy Land Registry 0.4.0 to Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_commit_sha:
+        description: Exact protected main revision authorised for the cutover
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-publication
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.repository == 'chris-page-gov/okf-LandRegistry' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CANDIDATE_COMMIT: fe84a62d27fca6d57d3e1441e570b64ddf684ab5
+      CANDIDATE_TREE: 6d65585d7ac4a09adef122c117e9bec96fb9c656
+      APPROVED_ROOT: 1c9b21e34f5da5f15e45df69ddf47034906434066e4b0f8b4273b31c30fa7f63
+      APPROVED_CHECKSUMS: bb261e7c911e41efc51f4fdcb4171c729cf1ec33c9abc12a8ee68110e7bc2890
+    steps:
+      - name: Check out the protected deployment revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Confirm the exact current main revision
+        env:
+          EXPECTED_COMMIT: ${{ inputs.expected_commit_sha }}
+        run: |
+          set -euo pipefail
+          test "$EXPECTED_COMMIT" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+
+      - name: Check out the G9-bound candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ env.CANDIDATE_COMMIT }}
+          path: candidate
+          sparse-checkout: release/v0.4.0/bundle
+          persist-credentials: false
+
+      - name: Stage the exact bundle and transition notice
+        env:
+          SITE: ${{ runner.temp }}/hmlr-pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE_COMMIT"
+          test "$(git -C candidate rev-parse 'HEAD^{tree}')" = "$CANDIDATE_TREE"
+          candidate="candidate/release/v0.4.0/bundle"
+          checksums_sha="$(python3 -c 'from hashlib import sha256; from pathlib import Path; import sys; print(sha256(Path(sys.argv[1]).read_bytes()).hexdigest())' "$candidate/CHECKSUMS.sha256")"
+          test "$checksums_sha" = "$APPROVED_CHECKSUMS"
+          python3 -B scripts/check_release_transition.py bundle-inventory \
+            --bundle "$candidate" --expected-root "$APPROVED_ROOT"
+
+          mkdir -p "$SITE/releases"
+          mv "$candidate" "$SITE/releases/v0.4.0"
+          cp "$SITE/releases/v0.4.0/.nojekyll" "$SITE/.nojekyll"
+          cat > "$SITE/index.html" <<'HTML'
+          <!doctype html>
+          <html lang="en-GB">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>HM Land Registry metadata bundle has moved</title>
+          </head>
+          <body>
+            <main>
+              <h1>HM Land Registry metadata bundle has moved</h1>
+              <p>The 0.3.0 Pages site has been retired. Use the 0.4.0 bundle for current discovery.</p>
+              <ul>
+                <li><a href="/okf-LandRegistry/releases/v0.4.0/">Open the 0.4.0 bundle</a></li>
+                <li><a href="/okf-explorer/explore/?bundle=%2Fokf-LandRegistry%2Freleases%2Fv0.4.0%2Fokf-explorer.json&amp;view=reader#overview">Open the 0.4.0 bundle in OKF Explorer</a></li>
+                <li><a href="https://github.com/chris-page-gov/okf-LandRegistry/releases/tag/v0.3.0">Find the archived 0.3.0 release</a></li>
+              </ul>
+              <p>This independent proof of concept helps you find public metadata. Check rights, access and currency with the original publisher.</p>
+            </main>
+          </body>
+          </html>
+          HTML
+          cp "$SITE/index.html" "$SITE/404.html"
+          bytes="$(python3 -c 'from pathlib import Path; import sys; print(sum(p.stat().st_size for p in Path(sys.argv[1]).rglob("*") if p.is_file()))' "$SITE")"
+          test "$bytes" -lt 1000000000
+          printf 'Verified the approved 0.4.0 root `%s`. Complete site content is %s bytes.\n' \
+            "$APPROVED_ROOT" "$bytes" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the staging tree
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: ${{ runner.temp }}/hmlr-pages
+          include-hidden-files: true
+
+  deploy:
+    needs: stage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified tree
+        id: deployment
+        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5
