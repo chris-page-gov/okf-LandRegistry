@@ -25,7 +25,6 @@ jobs:
       CANDIDATE_TREE: 6d65585d7ac4a09adef122c117e9bec96fb9c656
       APPROVED_ROOT: 1c9b21e34f5da5f15e45df69ddf47034906434066e4b0f8b4273b31c30fa7f63
       APPROVED_CHECKSUMS: bb261e7c911e41efc51f4fdcb4171c729cf1ec33c9abc12a8ee68110e7bc2890
-      SITE: ${{ runner.temp }}/hmlr-pages
     steps:
       - name: Check out the protected deployment revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -50,6 +49,8 @@ jobs:
           persist-credentials: false
 
       - name: Stage the exact bundle and transition notice
+        env:
+          SITE: ${{ runner.temp }}/hmlr-pages
         shell: bash
         run: |
           set -euo pipefail
@@ -95,7 +96,7 @@ jobs:
       - name: Upload the staging tree
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
-          path: ${{ env.SITE }}
+          path: ${{ runner.temp }}/hmlr-pages
           include-hidden-files: true
 
   deploy:
