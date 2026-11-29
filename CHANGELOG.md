@@ -2,6 +2,8 @@
 
 ## 0.4.0 Pages cutover
 
+- Route the cutover workflow and its validation-only test changes through the
+  full historical evidence check on protected main.
 - Stage the exact G9-approved 0.4.0 bundle at its versioned route. Verify the
   release root, complete file inventory and combined Pages size before upload.
 - Replace the 0.3.0 Pages site with a transition notice linking to the archived

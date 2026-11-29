@@ -112,7 +112,7 @@ jobs:
                   (.stage1_review_required | not)
                 ) or
                 (
-                  (.unmatched_paths | length > 0) and
+                  ((.unmatched_paths | length > 0) or .stage1_review_required) and
                   ((.unmatched_paths - [
                     "okf.publication.json",
                     "scripts/check_documentation_lockstep.py",
@@ -120,6 +120,7 @@ jobs:
                   ]) | length == 0) and
                   ((.changed_paths - [
                     ".github/workflows/pages.yml",
+                    ".github/workflows/land-registry-v040-pages.yml",
                     "AGENTS.md",
                     "CHANGELOG.md",
                     "README.md",
