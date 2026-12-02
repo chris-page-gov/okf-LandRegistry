@@ -168,6 +168,14 @@ def workflow_steps(workflow: str) -> dict[str, str]:
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_versioned_pages_retains_the_frozen_rights_citation(self) -> None:
+        workflow = (ROOT / ".github/workflows/land-registry-v040-pages.yml").read_text()
+        stage = workflow_steps(workflow)["Stage the exact bundle and transition notice"]
+        alias = 'cp "$SITE/releases/v0.4.0/data/rights.json" "$SITE/data/rights.json"'
+        self.assertIn('mkdir -p "$SITE/releases" "$SITE/data"', stage)
+        self.assertLess(stage.index("bundle-inventory"), stage.index(alias))
+        self.assertLess(stage.index(alias), stage.index('test "$bytes" -lt 1000000000'))
+
     def test_actions_are_full_sha_pinned_and_pages_uses_bundle(self) -> None:
         workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text()
         uses = re.findall(r"^\s*uses:\s*([^@\s]+)@([^\s#]+)", workflow, re.MULTILINE)

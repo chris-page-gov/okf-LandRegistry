@@ -22,6 +22,9 @@ with a transition notice. The [0.3.0 release archive](https://github.com/chris-p
 and its [exact G9 record](validation/candidate-v0.3.0/final-g9/release-record.json)
 remain the historical evidence for that version.
 
+The original `data/rights.json` route serves the exact 0.4.0 rights file
+to resolve the absolute citation in the frozen assertions.
+
 Version 0.4.0 preserves the approved candidate bytes, including their
 approval-neutral metadata. It is an independent metadata-discovery proof of
 concept. Its archived semantic serialisations retain Core 0.2 and Bundle Wiki

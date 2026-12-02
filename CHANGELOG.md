@@ -2,6 +2,8 @@
 
 ## 0.4.0 Pages cutover
 
+- Restore the absolute rights citation at `data/rights.json` with a byte-for-byte
+  copy of the verified 0.4.0 rights file in the Pages staging tree.
 - Route the cutover workflow and its validation-only test changes through the
   full historical evidence check on protected main.
 - Stage the exact G9-approved 0.4.0 bundle at its versioned route. Verify the

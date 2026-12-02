@@ -62,9 +62,11 @@ jobs:
           python3 -B scripts/check_release_transition.py bundle-inventory \
             --bundle "$candidate" --expected-root "$APPROVED_ROOT"
 
-          mkdir -p "$SITE/releases"
+          mkdir -p "$SITE/releases" "$SITE/data"
           mv "$candidate" "$SITE/releases/v0.4.0"
           cp "$SITE/releases/v0.4.0/.nojekyll" "$SITE/.nojekyll"
+          # The frozen assertions cite the rights file at the site root.
+          cp "$SITE/releases/v0.4.0/data/rights.json" "$SITE/data/rights.json"
           cat > "$SITE/index.html" <<'HTML'
           <!doctype html>
           <html lang="en-GB">
